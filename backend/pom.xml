@@ -17,7 +17,7 @@
     <description>Smart Campus Hub backend service</description>
 
     <properties>
-        <java.version>23</java.version>
+        <java.version>21</java.version>
         <lombok.version>1.18.38</lombok.version>
     </properties>
 
@@ -57,6 +57,11 @@
             <artifactId>spring-boot-devtools</artifactId>
             <scope>runtime</scope>
             <optional>true</optional>
+        </dependency>
+        <dependency>
+            <groupId>de.flapdoodle.embed</groupId>
+            <artifactId>de.flapdoodle.embed.mongo.spring3x</artifactId>
+            <version>4.12.2</version>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>

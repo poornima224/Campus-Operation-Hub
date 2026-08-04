@@ -26,13 +26,15 @@ export const AppProviders = ({ children }) => {
   const [session, setSession] = useState(() => getStoredSession());
 
   const login = useCallback((authData) => {
+    if (!authData) return;
+    const userId = authData.userId || authData.id || authData.user?.id || authData.user?.userId;
     const next = {
-      token: authData.token,
+      token: authData.token || authData.accessToken,
       user: {
-        id: authData.userId,
-        fullName: authData.fullName,
-        email: authData.email,
-        role: authData.role,
+        id: userId,
+        fullName: authData.fullName || authData.user?.fullName || "",
+        email: authData.email || authData.user?.email || "",
+        role: authData.role || authData.user?.role || "USER",
       },
     };
     setSession(next);

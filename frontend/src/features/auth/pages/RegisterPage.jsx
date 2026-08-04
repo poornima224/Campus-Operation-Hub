@@ -52,7 +52,7 @@ const RegisterPage = () => {
         password: form.password,
       });
       login(authData);
-      navigate("/dashboard");
+      navigate("/home");
     } catch (err) {
       const details = err?.response?.data?.details;
       setError(

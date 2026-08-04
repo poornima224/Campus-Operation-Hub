@@ -21,7 +21,7 @@ function Import-DotEnv {
     if ($name) {
       # Always refresh CORS/OAuth-related vars from project .env so frontend
       # port changes (5173/5174) are picked up immediately on each run.
-      if ($name -in @("APP_CORS_ALLOWED_ORIGINS", "OAUTH2_REDIRECT_URI", "VITE_API_BASE_URL")) {
+      if ($name -in @("APP_CORS_ALLOWED_ORIGINS", "OAUTH2_REDIRECT_URI", "VITE_API_BASE_URL", "MONGO_URI", "SPRING_DATA_MONGODB_URI")) {
         Set-Item -Path "Env:$name" -Value $value
       } elseif (-not (Test-Path -Path "Env:$name")) {
         # Default behavior: don't override already-defined env vars.
@@ -42,10 +42,6 @@ if (-not $env:JWT_SECRET -and -not [string]::IsNullOrWhiteSpace($userJwtSecret))
   $env:JWT_SECRET = $userJwtSecret
 }
 
-# Ensure Spring sees the Mongo URI even if .env contains localhost defaults.
-if (-not [string]::IsNullOrWhiteSpace($userMongoUri)) {
-  $env:SPRING_DATA_MONGODB_URI = $userMongoUri
-}
 
 # Load project root .env (docker-compose style) so local mvn run works too.
 $projectRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
@@ -81,10 +77,12 @@ $atlasHostDefaults = [ordered]@{
   "mtm-aws-aps1-6-m0-2-shard-00-02.a8cnc.mongodb.net" = "159.143.51.30"
   "www.googleapis.com" = "142.250.193.10"
   "oauth2.googleapis.com" = "142.250.193.10"
-  "accounts.google.com" = "142.250.193.13"
+  "repo.maven.apache.org" = "104.18.18.12"
+  "repo1.maven.org" = "104.18.18.12"
+  "fastdl.mongodb.org" = "13.227.249.119"
 }
 
-$hostLines = @()
+$hostLines = @("127.0.0.1 localhost", "127.0.0.1 $env:COMPUTERNAME", "::1 localhost")
 foreach ($atlasHost in $atlasHostDefaults.Keys) {
   $ipv4 = $null
 
